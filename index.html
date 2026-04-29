@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Robot YSA — Commande via Raspberry Pi 5</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════ LOADER ═══════════════════════════════ -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-ring"></div>
+      <div class="loader-ring loader-ring--delay"></div>
+      <span class="loader-label">YSA</span>
+    </div>
+    <p class="loader-sub">Initialisation du système…</p>
+  </div>
+
+  <!-- ═══════════════════════════════ NAVBAR ═══════════════════════════════ -->
+  <nav id="navbar">
+    <div class="nav-brand">
+      <span class="nav-brand-accent">YSA</span>
+      <span class="nav-brand-sub">Robot Agricole</span>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home"    class="nav-link">Accueil</a></li>
+      <li><a href="#about"   class="nav-link">Contexte</a></li>
+      <li><a href="#report"  class="nav-link">Rapport</a></li>
+      <li><a href="#video"   class="nav-link">Vidéo</a></li>
+      <li><a href="#gallery" class="nav-link">Galerie</a></li>
+      <li><a href="#rapport" class="nav-link">Rapport</a></li>
+    </ul>
+  </nav>
+
+  <!-- ═══════════════════════════════ HERO ════════════════════════════════ -->
+  <section id="home" class="hero">
+    <!-- decorative grid -->
+    <div class="hero-grid" aria-hidden="true">
+      <div class="hero-grid-line" style="--i:0"></div>
+      <div class="hero-grid-line" style="--i:1"></div>
+      <div class="hero-grid-line" style="--i:2"></div>
+      <div class="hero-grid-line" style="--i:3"></div>
+      <div class="hero-grid-line" style="--i:4"></div>
+    </div>
+
+    <!-- floating orbs -->
+    <div class="orb orb-1" aria-hidden="true"></div>
+    <div class="orb orb-2" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge reveal">Stage Ingénierie · 2026</div>
+
+      <h1 class="hero-title reveal reveal--delay-1">
+        Commande d'un<br />
+        <em>Robot Agricole</em><br />
+        <span class="hero-accent">"YSA"</span>
+      </h1>
+
+      <p class="hero-sub reveal reveal--delay-2">via <strong>Raspberry Pi 5</strong></p>
+
+      <div class="hero-names reveal reveal--delay-3">
+        <div class="hero-name-card">
+          <span class="hero-name-label">Étudiant</span>
+          <span class="hero-name-value">BELDJOUD Oubaid ellah</span>
+        </div>
+        <div class="hero-name-divider" aria-hidden="true">&amp;</div>
+        <div class="hero-name-card">
+          <span class="hero-name-label">Étudiant</span>
+          <span class="hero-name-value">BEN ALI Adel</span>
+        </div>
+      </div>
+
+      <div class="hero-meta reveal reveal--delay-4">
+        <span>École Nationale Polytechnique — Automatique</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span>CRTI, Chéraga, Alger</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span>28 mars – 09 avril 2026</span>
+      </div>
+
+      <div class="hero-supervisors reveal reveal--delay-4">
+        <span class="sup-label">Encadrants :</span>
+        <span>M. Youcef MESSAAD</span>
+        <span class="amp">&amp;</span>
+        <span>M. Saad CHOUCHE</span>
+      </div>
+
+      <div class="hero-cta reveal reveal--delay-5">
+        <a href="#about"  class="btn btn-primary">Découvrir le projet</a>
+        <a href="#report" class="btn btn-ghost">Voir le rapport</a>
+      </div>
+    </div>
+
+    <div class="hero-scroll-hint" aria-hidden="true">
+      <span>Défiler</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ ABOUT ════════════════════════════════ -->
+  <section id="about" class="section about">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Contexte &amp; Problématique</span>
+        <h2 class="section-title">Pourquoi ce projet ?</h2>
+      </div>
+
+      <div class="about-grid">
+
+        <div class="about-card reveal">
+          <div class="about-card-icon">🌾</div>
+          <h3>Enjeux agricoles modernes</h3>
+          <p>L'agriculture fait face à des défis croissants : optimisation des rendements, réduction de la main-d'œuvre et gestion précise des intrants (eau, engrais, pesticides). La robotique agricole s'impose comme solution d'avenir.</p>
+        </div>
+
+        <div class="about-card reveal reveal--delay-1">
+          <div class="about-card-icon">🤖</div>
+          <h3>Le robot YSA</h3>
+          <p>Robot pulvérisateur agricole conçu au CRTI, équipé d'une architecture électromécanique fonctionnelle : moteurs asynchrones triphasés 0,37 kW, PLC Schneider TM200, variateurs Altivar 12. Cinématique Skid-Steer (4 roues, 2 moteurs indépendants).</p>
+        </div>
+
+        <div class="about-card reveal reveal--delay-2">
+          <div class="about-card-icon">⚠️</div>
+          <h3>Limites du système initial</h3>
+          <ul class="about-list">
+            <li>Dépendance à un PC fixe encombrant (Bluetooth / API)</li>
+            <li>Architecture de contrôle peu flexible et peu portable</li>
+            <li>Autonomie terrain très limitée</li>
+          </ul>
+        </div>
+
+        <div class="about-card reveal reveal--delay-3">
+          <div class="about-card-icon">🎯</div>
+          <h3>Notre mission</h3>
+          <p>Remplacer le PC par une <strong>Raspberry Pi 5 embarquée</strong> et développer la couche logicielle complète :</p>
+          <ul class="about-list about-list--accent">
+            <li>Téléopération (manette PS4 + interface web)</li>
+            <li>Supervision (Dashboard web + flux VNC)</li>
+            <li>Navigation autonome (vision + AprilTags)</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Tech Stack -->
+      <div class="tech-stack reveal">
+        <h3 class="tech-stack-title">Stack technique</h3>
+        <div class="tech-tags">
+          <span class="tech-tag">Raspberry Pi 5</span>
+          <span class="tech-tag">Python / pymodbus</span>
+          <span class="tech-tag">Flask REST API</span>
+          <span class="tech-tag">OpenCV</span>
+          <span class="tech-tag">AprilTags</span>
+          <span class="tech-tag">Modbus TCP</span>
+          <span class="tech-tag">TigerVNC / noVNC</span>
+          <span class="tech-tag">PS4 Controller</span>
+          <span class="tech-tag">PLC Schneider TM200</span>
+        </div>
+      </div>
+
+      <!-- Architecture overview -->
+      <div class="arch-block reveal">
+        <h3 class="arch-title">Architecture réseau</h3>
+        <div class="arch-diagram">
+          <div class="arch-node arch-node--browser">
+            <div class="arch-node-icon">💻📱</div>
+            <div class="arch-node-label">Navigateur<br/><small>PC / Phone</small></div>
+          </div>
+          <div class="arch-arrow">
+            <span class="arch-arrow-label">HTTP/JSON</span>
+            <div class="arch-arrow-line"></div>
+          </div>
+          <div class="arch-node arch-node--flask">
+            <div class="arch-node-icon">🐍</div>
+            <div class="arch-node-label">Flask<br/><small>:5000</small></div>
+          </div>
+          <div class="arch-arrow">
+            <span class="arch-arrow-label">Modbus TCP</span>
+            <div class="arch-arrow-line"></div>
+          </div>
+          <div class="arch-node arch-node--plc">
+            <div class="arch-node-icon">⚙️</div>
+            <div class="arch-node-label">PLC TM200<br/><small>10.10.8.80</small></div>
+          </div>
+        </div>
+        <div class="arch-services">
+          <div class="arch-service">
+            <span class="arch-service-port">:5000</span>
+            <span>Flask — API REST → commandes Modbus TCP</span>
+          </div>
+          <div class="arch-service">
+            <span class="arch-service-port">:5900</span>
+            <span>TigerVNC — Bureau graphique RPi en streaming</span>
+          </div>
+          <div class="arch-service">
+            <span class="arch-service-port">:6080</span>
+            <span>noVNC — VNC → WebSocket (tout navigateur)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div class="results-grid reveal">
+        <div class="result-card">
+          <div class="result-val">10 Hz</div>
+          <div class="result-label">Fréquence Modbus</div>
+          <div class="result-note">Watchdog évité</div>
+        </div>
+        <div class="result-card">
+          <div class="result-val">640×480</div>
+          <div class="result-label">Résolution caméra</div>
+          <div class="result-note">Lag réduit</div>
+        </div>
+        <div class="result-card">
+          <div class="result-val">1/3</div>
+          <div class="result-label">Frame Skipping</div>
+          <div class="result-note">Détection fluide</div>
+        </div>
+        <div class="result-card">
+          <div class="result-val">2 modes</div>
+          <div class="result-label">Manuel / Automatique</div>
+          <div class="result-note">Validés en test</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ REPORT ════════════════════════════════ -->
+  <section id="report" class="section report">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Documentation</span>
+        <h2 class="section-title">Rapport de stage</h2>
+      </div>
+
+      <div class="report-wrapper reveal">
+        <div class="report-header">
+          <div class="report-info">
+            <span class="report-title-text">Poster — Robot YSA via Raspberry Pi 5</span>
+            <span class="report-meta">BELDJOUD &amp; BEN ALI · CRTI 2026</span>
+          </div>
+          <a class="btn btn-primary btn-sm" href="poster_stage_crti__3_.pdf" download>
+            ⬇ Télécharger le poster PDF
+          </a>
+        </div>
+
+        <!-- PDF embed -->
+        <div class="pdf-embed-container">
+          <iframe
+            src="poster_stage_crti__3_.pdf"
+            class="pdf-embed"
+            title="Poster de stage"
+          ></iframe>
+          <!-- Fallback for mobile -->
+          <div class="pdf-fallback">
+            <p>Votre navigateur ne supporte pas l'aperçu PDF intégré.</p>
+            <a class="btn btn-primary" href="poster_stage_crti__3_.pdf" target="_blank">Ouvrir le PDF</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+<!-- ══════════════════════════════ RAPPORT PDF ══════════════════════════ -->
+  <section id="rapport" class="section rapport">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Rapport de Stage</span>
+        <h2 class="section-title">Rapport</h2>
+      </div>
+
+      <div class="report-wrapper reveal">
+        <div class="report-header">
+          <div class="report-info">
+            <span class="report-title-text">Rapport complet — Robot YSA via Raspberry Pi 5</span>
+            <span class="report-meta">BELDJOUD &amp; BEN ALI · CRTI 2026</span>
+          </div>
+          <a class="btn btn-primary btn-sm" href="report.pdf" download>
+            ⬇ Télécharger le rapport
+          </a>
+        </div>
+
+        <div class="pdf-embed-container">
+          <iframe
+            src="report.pdf"
+            class="pdf-embed"
+            title="Rapport de stage"
+          ></iframe>
+          <div class="pdf-fallback" id="rapportFallback">
+            <p>Aperçu non disponible sur mobile.</p>
+            <a class="btn btn-primary" href="report.pdf" target="_blank">Ouvrir le rapport PDF</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ══════════════════════════════ VIDEO ════════════════════════════════ -->
+  <section id="video" class="section video-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Démonstration</span>
+        <h2 class="section-title">Vidéo du robot en action</h2>
+      </div>
+
+      <div class="video-wrapper reveal">
+        <!--
+          ╔══════════════════════════════════════════════════════════╗
+          ║  COMMENT AJOUTER VOTRE VIDÉO :                          ║
+          ║  Option A — Fichier local (mp4 dans le même dossier) :  ║
+          ║    Remplacez `src` ci-dessous par "robot_ysa.mp4"       ║
+          ║  Option B — YouTube :                                    ║
+          ║    Remplacez tout le bloc <video> par un <iframe>        ║
+          ║    YouTube embed (src="https://www.youtube.com/embed/ID")║
+          ╚══════════════════════════════════════════════════════════╝
+        -->
+        <div class="video-player-wrap">
+          <video
+            id="mainVideo"
+            class="video-player"
+            controls
+            preload="metadata"
+            poster=""
+          >
+            <!-- Remplacez par votre fichier vidéo -->
+            <source src="robot_ysa.mp4" type="video/mp4" />
+            Votre navigateur ne supporte pas la lecture vidéo HTML5.
+          </video>
+          <!-- Placeholder shown when no video is loaded -->
+          <div class="video-placeholder" id="videoPlaceholder">
+            <div class="video-placeholder-icon">▶</div>
+            <p class="video-placeholder-text">Vidéo du robot YSA</p>
+            <p class="video-placeholder-sub">Ajoutez votre fichier <code>robot_ysa.mp4</code> dans ce dossier<br/>ou modifiez le lien dans <code>index.html</code></p>
+          </div>
+        </div>
+
+        <div class="video-caption">
+          <strong>Robot YSA</strong> — Téléopération via manette PS4 et supervision web en temps réel.
+          Navigation semi-autonome par vision (OpenCV + AprilTags).
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ GALLERY ═══════════════════════════════ -->
+  <section id="gallery" class="section gallery-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Photos</span>
+        <h2 class="section-title">Galerie du stage</h2>
+        <p class="section-desc">Remplacez les images par vos propres photos de stage dans le dossier <code>images/</code></p>
+      </div>
+
+      <div class="gallery-grid reveal">
+        <!--
+          ══════════════════════════════════════════════════
+          COMMENT AJOUTER VOS PHOTOS :
+          1. Créez un dossier "images/" à côté de ce fichier
+          2. Mettez-y vos photos (jpg, png, webp)
+          3. Remplacez les src ci-dessous (ex: "images/photo1.jpg")
+          ══════════════════════════════════════════════════
+        -->
+        <div class="gallery-item reveal" data-caption="Robot YSA sur le terrain">
+          <div class="gallery-placeholder">
+            <span class="gallery-placeholder-icon">📸</span>
+            
+          </div>
+           <img src="images/robot_terrain.jpg" alt="Robot YSA sur le terrain" loading="lazy" />
+        </div>
+
+        <div class="gallery-item reveal reveal--delay-1" data-caption="Armoire électrique du robot">
+          <div class="gallery-placeholder">
+            <span class="gallery-placeholder-icon">⚡</span>
+            
+          </div>
+          <img src="images/armoire_electrique.jpg" alt="Armoire électrique" loading="lazy" /> 
+        </div>
+
+        <div class="gallery-item reveal reveal--delay-2" data-caption="Raspberry Pi 5 embarquée">
+          <div class="gallery-placeholder">
+            <span class="gallery-placeholder-icon">🖥️</span>
+            
+          </div>
+          <img src="images/raspberry_pi.jpg" alt="Raspberry Pi 5" loading="lazy" /> 
+        </div>
+
+        <div class="gallery-item reveal reveal--delay-1" data-caption="Caméra USB et vision par ordinateur">
+          <div class="gallery-placeholder">
+            <span class="gallery-placeholder-icon">📷</span>
+            
+          </div>
+          <img src="images/camera_usb.jpg" alt="Caméra USB" loading="lazy" />
+        </div>
+
+        <div class="gallery-item reveal reveal--delay-2" data-caption="Dashboard Web — Mode Manuel">
+          <div class="gallery-placeholder">
+            <span class="gallery-placeholder-icon">🖥</span>
+            
+          </div>
+          <img src="images/dashboard_manuel.jpg" alt="Mode Manuel" loading="lazy" /> 
+        </div>
+
+        <div class="gallery-item reveal reveal--delay-3" data-caption="THE GROUP — Toute l'équipe du stage au complet">
+          <div class="gallery-placeholder">
+            <span class="gallery-placeholder-icon">🤖</span>
+            
+          </div>
+          <img src="images/the_group.jpg" alt="Mode Automatique" loading="lazy" /> 
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ FOOTER ════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand">YSA <span>Robot Agricole</span></div>
+          <p class="footer-desc">Stage d'ingénierie réalisé au Centre de Recherche en Technologies Industrielles (CRTI), Chéraga, Alger — 2026.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Étudiants</h4>
+          <p>BELDJOUD Oubaid ellah</p>
+          <p>BEN ALI Adel</p>
+          <p class="footer-small">École Nationale Polytechnique<br/>Département d'Automatique</p>
+        </div>
+        <div class="footer-col">
+          <h4>Encadrants</h4>
+          <p>M. Youcef MESSAAD</p>
+          <p>M. Saad CHOUCHE</p>
+          <p class="footer-small">CRTI — Chéraga, Alger</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 BELDJOUD &amp; BEN ALI — CRTI / École Nationale Polytechnique</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════ LIGHTBOX ══════════════════════════════ -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Aperçu image">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Fermer">✕</button>
+    <img id="lightboxImg" src="" alt="" class="lightbox-img" />
+    <p id="lightboxCaption" class="lightbox-caption"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
